@@ -1,0 +1,99 @@
+name: APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 1. Создать файлы Android
+        run: |
+          set -e
+          base64 -d > /tmp/apk.tgz <<'APK_B64'
+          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
+          pJBCCimkkEIKKaSQgg//A8uSD10AUAAA
+          APK_B64
+          tar xzf /tmp/apk.tgz
+          rm /tmp/apk.tgz
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: 2. Собрать APK
+        working-directory: android
+        run: gradle :app:assembleDebug --no-daemon
+
+      - name: 3. Переименовать
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk vpnkit.apk
+
+      - name: 4. Положить APK в репозиторий
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -f vpnkit.apk
+          git commit -m "Add APK [skip ci]"
+          git push
+
+      - name: 5. Опубликовать релиз
+        continue-on-error: true
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: Latest build
+          files: vpnkit.apk
+          
