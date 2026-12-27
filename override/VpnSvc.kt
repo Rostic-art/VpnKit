@@ -10,6 +10,7 @@ import android.content.pm.ServiceInfo
 import android.net.VpnService
 import android.os.Build
 import android.os.ParcelFileDescriptor
+import android.util.Base64
 import android.widget.Toast
 import go.Seq
 import libv2ray.CoreCallbackHandler
@@ -85,7 +86,8 @@ class VpnSvc : VpnService() {
             java.io.File(filesDir, "assets").mkdirs()
             if (!coreInited) {
                 Seq.setContext(applicationContext)
-                Libv2ray.initCoreEnv(filesDir.absolutePath + "/assets", "vpnkit")
+                val xudpKey = Base64.encodeToString("0123456789abcdef0123456789abcdef".toByteArray(), Base64.NO_WRAP)
+                Libv2ray.initCoreEnv(filesDir.absolutePath + "/assets", xudpKey)
                 coreInited = true
             }
             core = Libv2ray.newCoreController(object : CoreCallbackHandler {
