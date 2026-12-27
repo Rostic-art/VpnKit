@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: 1. Собрать исходники из частей
+      - name: 1. Собрать исходники из частей и правок
         id: src
         run: |
           set -e
@@ -30,13 +30,16 @@ jobs:
           elif [ -f android/app/src/main/java/com/vpnkit/app/Subscription.kt ]; then
             ready=1
           fi
+          if [ -d override ]; then
+            cp -f override/*.kt android/app/src/main/java/com/vpnkit/app/ || true
+          fi
           if [ "$ready" = "1" ]; then
             rm -f .github/workflows/ci.yml
             git config user.email "bot@github.com"
             git config user.name "bot"
             git add -A
             git commit -m "v0.3: клиент по подписке [skip ci]" || true
-            git push || true
+            git push origin HEAD:main || echo "PUSH FAILED: записать в репозиторий не получилось (на сборку не влияет)"
           else
             echo "Частей пока не хватает — сборку пропускаю"
           fi
@@ -86,7 +89,7 @@ jobs:
           git config user.name "bot"
           git add -f vpnkit.apk
           git commit -m "update apk [skip ci]" || true
-          git push || true
+          git push origin HEAD:main || echo "PUSH FAILED (apk не попал в репозиторий, но он есть в Artifacts)"
 
       - name: 7. Обновить релиз
         if: steps.src.outputs.ready == '1'
